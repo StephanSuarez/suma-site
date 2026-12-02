@@ -1,240 +1,208 @@
 <!doctype html>
 <html lang="es" data-platform="desktop" data-download="loading">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Descarga la app de conductores · SUMA</title>
-  <meta name="description" content="Descarga SUMA Conductor para Android y aprende cómo registrarte, cargar tus documentos y agregar tu vehículo.">
-  <meta name="theme-color" content="#000d1c">
-  <link rel="icon" href="/media/suma-isotipo.png">
-  <script>
-    (function () {
-      var ua = navigator.userAgent;
-      var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      document.documentElement.dataset.platform = ios ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
-    })();
-  </script>
-  <style>
-    :root {
-      --bg: #000d1c;
-      --surface: #0d192d;
-      --text: #ffffff;
-      --muted: #b2b7c0;
-      --line: #1b2a42;
-      --button: #2cc6a4;
-      --button-text: #000d1c;
-      --focus: #00bbf4;
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    a:hover { color: var(--muted); }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-    h1, h2, h3, h4, p { margin: 0; }
-    strong { font-weight: 600; color: var(--text); }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 24px 48px; }
-    .logo { display: block; width: 138px; height: 30px; }
-    .layout { display: grid; gap: 48px; margin-top: 40px; }
-    h1 { font-size: clamp(40px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; }
-    .lead, .muted { color: var(--muted); }
-    .lead { margin-top: 14px; }
-    .small { font-size: 15px; }
-    .btn { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; font-weight: 700; text-decoration: none; }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { min-height: 56px; width: 100%; border: 0; background: var(--button); color: var(--button-text); font: inherit; font-weight: 700; cursor: pointer; }
-    .btn-primary:hover { color: var(--button-text); opacity: 0.88; }
-    .btn-line { min-height: 44px; padding: 0 18px; border: 1px solid var(--muted); font-size: 15px; font-weight: 600; white-space: nowrap; }
-    .download { margin-top: 28px; }
-    .meta { margin-top: 10px; text-align: center; font-size: 15px; color: var(--muted); }
-    .qr-card { margin-top: 32px; padding: 28px; border-radius: 20px; background: var(--surface); display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
-    .qr { flex: none; width: 188px; height: 188px; padding: 8px; border-radius: 12px; background: #ffffff; display: block; }
-    .qr-text { flex: 1 1 180px; min-width: 0; }
-    .qr-text h2 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
-    .qr-text .meta { text-align: left; }
-    .qr-text .btn-line { display: inline-flex; margin-top: 14px; }
-    .note { margin-top: 16px; }
-    .notice { margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
-    .notice h2 { font-size: 18px; line-height: 1.3; }
-    .notice p { margin-top: 6px; color: var(--muted); font-size: 16px; }
-    .notice .btn-primary { margin-top: 16px; min-height: 52px; }
-    .steps-title { font-size: clamp(28px, 3vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
-    .before { margin-top: 10px; color: var(--muted); }
-    .steps { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 28px; }
-    .steps > li { display: flex; gap: 16px; }
-    .steps > li > div { flex: 1; min-width: 0; }
-    .num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
-    .steps h3 { margin-top: 3px; font-size: 18px; line-height: 1.3; }
-    .steps li p { margin-top: 4px; color: var(--muted); font-size: 16px; }
-    .options { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-    .option { padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
-    .option h4 { font-size: 16px; line-height: 1.3; }
-    .option p { margin-top: 6px; font-size: 15px; }
-    .help { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
-    [hidden] { display: none !important; }
-    html:not([data-platform="android"]) .for-android,
-    html:not([data-platform="desktop"]) .for-desktop,
-    html:not([data-platform="ios"]) .for-ios,
-    html[data-platform="ios"] .not-ios,
-    html:not([data-download="ready"]) .when-ready,
-    html:not([data-download="loading"]) .when-loading,
-    html:not([data-download="failed"]) .when-failed,
-    html:not([data-download="missing"]) .when-missing { display: none; }
-    html[data-platform="ios"] .notice { display: none; }
-    @media (min-width: 960px) {
-      .wrap { padding: 24px 24px 64px; }
-      .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 72px; align-items: start; margin-top: 48px; }
-      .hero { position: sticky; top: 32px; }
-    }
-    @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conductores · SUMA</title>
+<meta name="description" content="Conduce con SUMA en Fusagasugá. Recibe viajes con tu carro o tu moto: déjanos tus datos o descarga la app de conductores para Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conductores · SUMA">
+<meta property="og:description" content="Conduce con SUMA en Fusagasugá. Recibe viajes con tu carro o tu moto: déjanos tus datos o descarga la app de conductores para Android.">
+<meta name="theme-color" content="#071F2E">
+<link rel="icon" href="/media/suma-isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script>
+(function () {
+var ua = navigator.userAgent;
+var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+document.documentElement.dataset.platform = ios ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
+})();
+</script>
+<style>
+[hidden]{display:none !important}
+html:not([data-platform="android"]) .for-android,
+html:not([data-platform="desktop"]) .for-desktop,
+html:not([data-platform="ios"]) .for-ios,
+html[data-platform="ios"] .not-ios,
+html[data-platform="ios"] .notice,
+html:not([data-download="ready"]) .when-ready,
+html:not([data-download="loading"]) .when-loading,
+html:not([data-download="failed"]) .when-failed,
+html:not([data-download="missing"]) .when-missing{display:none !important}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <a href="/" aria-label="SUMA"><img class="logo" src="/media/suma-logo-white.png" alt="SUMA" width="166" height="36"></a>
+<div class="s-root">
 
-    <div class="layout">
-      <section class="hero" aria-labelledby="titulo">
-        <h1 id="titulo" class="not-ios">Descarga la app de conductores</h1>
-        <p class="lead not-ios">Recibe viajes en Fusagasugá con tu carro o tu moto.</p>
-        <h1 class="for-ios">La app es solo para Android, por ahora</h1>
-        <p class="lead for-ios">Todavía no está disponible para iPhone. Si tienes un celular Android, abre esta página desde ahí.</p>
+<div style="position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #EAF8F6 30%, #BFE9E6 70%, #8FD3D6 100%)">
+<div aria-hidden="true" class="s-cloud" style="position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,0)); left: -12%; top: 34%; width: 58%; height: 340px"></div>
+<div aria-hidden="true" class="s-cloud-b" style="position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,0)); right: -16%; top: 52%; width: 62%; height: 380px"></div>
+<div aria-hidden="true" class="s-cloud" style="position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,0)); left: 28%; bottom: -8%; width: 54%; height: 300px; opacity: .55"></div>
 
-        <div class="download for-android">
-          <a class="btn btn-primary when-ready" data-apk href="#">
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg>
-            Descargar para Android
-          </a>
-          <p class="meta when-loading" role="status">Buscando la versión actual…</p>
-          <p class="meta when-ready" data-meta></p>
-          <p class="meta when-ready">¿Ya tienes la app? Instala esta versión encima.</p>
-        </div>
 
-        <div class="for-desktop">
-          <div class="qr-card">
-            <img class="qr" src="/media/qr-conductores.svg" alt="Código QR de sumamovil.site/conductores" width="188" height="188">
-            <div class="qr-text">
-              <h2>Escanea este código con tu celular Android</h2>
-              <p class="meta when-ready" data-meta></p>
-              <a class="btn btn-line when-ready" data-apk href="#">
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg>
-                Descargar archivo
-              </a>
-            </div>
-          </div>
-          <p class="note muted small">La app se instala en el celular, no en el computador.</p>
-        </div>
+<header class="s-head">
+<div class="s-head-in">
+<a class="s-logo" href="/" aria-label="SUMA, inicio"><img src="/media/suma-logo-noche.png" alt="SUMA, movilidad de confianza" width="157" height="34"></a>
+<nav class="s-nav" aria-label="Principal">
+<a href="/">Inicio</a>
+<a href="/expresos/">Expresos</a>
+<a href="/conductores/" aria-current="page">Conductores</a>
+<a href="/nosotros/">Nosotros</a>
+<a href="/contacto/">Contáctanos</a>
+</nav>
+<div class="s-head-act">
+<a class="s-btn s-chat" href="https://wa.me/573150642727?text=Hola%2C%20quiero%20solicitar%20un%20viaje" data-wa target="_blank" rel="noopener">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#00E5A8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+<span class="s-chat-l">Chatea con SUMA</span>
+</a>
+<details class="s-menu">
+<summary aria-label="Menú"><svg class="s-menu-o" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="s-menu-x" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></summary>
+<nav aria-label="Menú">
+<a href="/">Inicio</a>
+<a href="/expresos/">Expresos</a>
+<a href="/conductores/" aria-current="page">Conductores</a>
+<a href="/nosotros/">Nosotros</a>
+<a href="/contacto/">Contáctanos</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
 
-        <div class="notice when-failed" role="alert">
-          <h2>No pudimos cargar la descarga</h2>
-          <p>Revisa tu conexión e inténtalo de nuevo.</p>
-          <button class="btn btn-primary" type="button" id="reintentar">Intentar de nuevo</button>
-        </div>
-        <div class="notice when-missing" role="status">
-          <h2>La descarga no está disponible en este momento</h2>
-          <p>Vuelve a intentarlo más tarde.</p>
-        </div>
-      </section>
+<section aria-labelledby="titulo" style="position: relative; max-width: 1248px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) 24px clamp(56px, 7vw, 96px); box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: linear-gradient(90deg, rgba(0,229,168,.22) 0%, rgba(255,255,255,.92) 70%); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 10px 26px -14px rgba(7,31,46,.35); font-size: 14px; font-weight: 600">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #00C794; display: block"></span>
+Para conductores de carro y moto
+</div>
+<h1 id="titulo" style="margin: 0; max-width: 860px; font-size: clamp(42px, 5.6vw, 78px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance">Conduce con SUMA en <span style="color: #00A47A">Fusagasugá.</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: #24404F">Recibe viajes con tu carro o tu moto. Déjanos tus datos o descarga la app y empieza el registro.</p>
 
-      <section id="pasos" aria-labelledby="pasos-titulo">
-        <h2 id="pasos-titulo" class="steps-title">Cómo empezar</h2>
-        <p class="before">Ten a la mano tu cédula, tu licencia y, si vas a registrar tu vehículo, su tarjeta de propiedad.</p>
-        <ol class="steps">
-          <li>
-            <span class="num" aria-hidden="true">1</span>
-            <div>
-              <h3>Instala la app</h3>
-              <p>Abre el archivo descargado. Si tu celular lo pide, permite instalar desde esta fuente.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num" aria-hidden="true">2</span>
-            <div>
-              <h3>Crea tu cuenta y carga tus documentos</h3>
-              <p>Entra con Google o tu email. La app te guía para escanear tu cédula y tu licencia, por las dos caras, y tomarte una foto de perfil.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num" aria-hidden="true">3</span>
-            <div>
-              <h3>Espera la aprobación</h3>
-              <p>Un administrador revisa tus documentos y te avisamos cuando tu cuenta esté lista. Mientras tanto, puedes corregir tus datos.</p>
-            </div>
-          </li>
-          <li>
-            <span class="num" aria-hidden="true">4</span>
-            <div>
-              <h3>Agrega tu vehículo</h3>
-              <p>En <strong>Perfil</strong>, entra a <strong>Mis vehículos</strong>.</p>
-              <div class="options">
-                <div class="option">
-                  <h4>Si es tuyo</h4>
-                  <p>Toca <strong>Registrar vehículo</strong> y carga la tarjeta de propiedad. Un administrador lo revisa.</p>
-                </div>
-                <div class="option">
-                  <h4>Si es de otra persona</h4>
-                  <p>Toca <strong>Solicitar por placa</strong>. Su dueño debe aprobar tu solicitud.</p>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li>
-            <span class="num" aria-hidden="true">5</span>
-            <div>
-              <h3>Recarga saldo y conéctate</h3>
-              <p>SUMA descuenta un cargo de tu saldo por cada viaje. Recarga en <strong>Saldo</strong> y toca <strong>Conectarme</strong> para empezar a recibir viajes.</p>
-            </div>
-          </li>
-        </ol>
-        <p class="help" id="ayuda" hidden>¿Te trabaste en algún paso? <a id="soporte" href="#">Escribir a soporte</a></p>
-      </section>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var API = 'https://api.sumamovil.site/api/ms/driversapp-service/app/config';
-      var root = document.documentElement;
+<div class="s-fl s-hide-m" aria-hidden="true" style="position: absolute; right: 24px; top: clamp(56px, 8vw, 110px); width: 280px; padding: 20px; box-sizing: border-box; border-radius: 28px; background: #ffffff; box-shadow: 0 2px 6px rgba(7,31,46,.06), 0 50px 90px -34px rgba(7,31,46,.6); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #007A5C">Nueva oferta</span><span style="font-size: 18px; font-weight: 800; color: #071F2E">Recogida cerca de ti</span></span>
+<svg viewBox="0 0 44 44" style="width: 48px; height: 48px; flex: none; transform: rotate(-90deg)"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(7,31,46,.1)" stroke-width="5"></circle><circle class="s-ring" cx="22" cy="22" r="18" fill="none" stroke="#00C794" stroke-width="5" stroke-linecap="round" pathLength="1"></circle></svg>
+</div>
+<span style="display: block; padding: 13px; border-radius: 999px; background: #071F2E; color: #ffffff; text-align: center; font-size: 15px; font-weight: 800">Aceptar</span>
+<span style="position: absolute; top: -16px; left: -24px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #071F2E; color: #ffffff; font-size: 14px; font-weight: 700; box-shadow: 0 18px 34px -14px rgba(7,31,46,.8)"><span style="width: 8px; height: 8px; border-radius: 50%; background: #00E5A8; display: block"></span>En línea</span>
+</div>
+<div style="margin-top: 24px; width: 100%; display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
 
-      function show(state) { root.dataset.download = state; }
+<div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); border-radius: 36px; background: radial-gradient(600px 380px at 100% 0%, rgba(0,229,168,.2), rgba(0,229,168,0) 62%), #071F2E; color: #ffffff; box-shadow: 0 44px 80px -44px rgba(7,31,46,.8); display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<h2 style="margin: 0; font-size: 26px; letter-spacing: -0.025em; font-weight: 800">Descarga la app</h2>
+<p class="not-ios" style="margin: 0; font-size: 16px; line-height: 1.55; color: #B9C7D3">Disponible para Android. Escanea el código con tu celular o descárgala aquí.</p>
+<p class="for-ios" style="margin: 0; font-size: 16px; line-height: 1.55; color: #B9C7D3">La app es solo para Android, por ahora. Todavía no está disponible para iPhone. Si tienes un celular Android, abre esta página desde ahí.</p>
+<div class="not-ios" style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 6px">
+<img class="for-desktop" src="/media/qr-conductores.svg" alt="Código QR de sumamovil.site/conductores" width="148" height="148" style="width: 148px; height: 148px; padding: 8px; box-sizing: border-box; border-radius: 18px; background: #ffffff; display: block">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+<a class="s-btn when-ready" data-apk href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border-radius: 999px; background: #ffffff; color: #071F2E; font-weight: 700; font-size: 16px; text-decoration: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg>
+Descargar para Android
+</a>
+<span class="when-loading" role="status" style="font-size: 14px; color: #B9C7D3">Buscando la versión actual…</span>
+<span class="when-ready" data-meta style="font-size: 14px; color: #B9C7D3"></span>
+</div>
+</div>
+<p class="for-desktop" style="margin: 0; font-size: 14px; color: #B9C7D3">La app se instala en el celular, no en el computador.</p>
+<div class="notice when-failed" role="alert" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+<strong style="font-size: 17px">No pudimos cargar la descarga</strong>
+<span style="font-size: 14px; color: #B9C7D3">Revisa tu conexión e inténtalo de nuevo.</span>
+<button class="s-btn" type="button" id="reintentar" style="margin-top: 8px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #ffffff; color: #071F2E; font-weight: 700; font-size: 15px">Intentar de nuevo</button>
+</div>
+<div class="notice when-missing" role="status" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+<strong style="font-size: 17px">La descarga no está disponible en este momento</strong>
+<span style="font-size: 14px; color: #B9C7D3">Vuelve a intentarlo más tarde.</span>
+</div>
+<p class="not-ios" style="margin: auto 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); width: 100%; font-size: 14px; line-height: 1.5; color: #B9C7D3">¿Ya tienes la app? Instala esta versión encima. Todavía no está disponible para iPhone.</p>
+</div></div>
+</section>
+</div>
 
-      function apply(config) {
-        var digits = (config.support_whatsapp || '').replace(/\D/g, '');
-        if (digits) {
-          document.getElementById('soporte').href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hola, necesito ayuda para empezar con SUMA Conductor.');
-          document.getElementById('ayuda').hidden = false;
-        }
-        var url = config.apk_url || '';
-        if (url.indexOf('https://') !== 0) return show('missing');
-        var version = /-(\d+\.\d+\.\d+)-\d+\.apk$/.exec(url);
-        var meta = (version ? 'Versión ' + version[1] + ' · ' : '') + 'Unos 141 MB';
-        document.querySelectorAll('[data-apk]').forEach(function (link) { link.href = url; });
-        document.querySelectorAll('[data-meta]').forEach(function (line) { line.textContent = meta; });
-        show('ready');
-      }
+<section aria-labelledby="pasos-t" style="max-width: 1248px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) 24px clamp(72px, 9vw, 120px); box-sizing: border-box">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #007A5C">Cómo empezar</p>
+<h2 id="pasos-t" style="margin: 0 0 48px; font-size: clamp(30px, 3.8vw, 50px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 800">Tres pasos para recibir viajes</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 36px 32px">
+<li style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(7,31,46,.14)">
+<span style="font-size: 15px; font-weight: 700; color: #007A5C">01</span>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 700">Descarga la app</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #46586A">Instálala en tu celular Android.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(7,31,46,.14)">
+<span style="font-size: 15px; font-weight: 700; color: #007A5C">02</span>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 700">Regístrate</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #46586A">Ten a la mano tu cédula, tu licencia y los papeles del vehículo.</p>
+</li>
+<li style="display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(7,31,46,.14)">
+<span style="font-size: 15px; font-weight: 700; color: #007A5C">03</span>
+<h3 style="margin: 0; font-size: 22px; letter-spacing: -0.02em; font-weight: 700">Conéctate</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #46586A">Cuando revisemos tus documentos, ponte en línea y recibe ofertas.</p>
+</li>
+</ol>
+</section>
 
-      function load() {
-        show('loading');
-        var controller = new AbortController();
-        var timer = setTimeout(function () { controller.abort(); }, 10000);
-        fetch(API, { signal: controller.signal })
-          .then(function (response) {
-            if (!response.ok) throw new Error('config ' + response.status);
-            return response.json();
-          })
-          .then(apply)
-          .catch(function () { show('failed'); })
-          .finally(function () { clearTimeout(timer); });
-      }
+<footer class="s-foot">
+<div class="s-foot-in">
+<div class="s-foot-top">
+<img src="/media/suma-logo-white.png" alt="SUMA, movilidad de confianza" width="166" height="36" loading="lazy">
+<nav class="s-foot-nav" aria-label="Pie de página">
+<a href="/">Inicio</a>
+<a href="/expresos/">Expresos</a>
+<a href="/conductores/">Conductores</a>
+<a href="/nosotros/">Nosotros</a>
+<a href="/contacto/">Contáctanos</a>
+</nav>
+</div>
+<div class="s-foot-bot">
+<span>© 2026 SUMA. Movilidad de confianza en Fusagasugá.</span>
+<span><a href="/privacidad/">Política de privacidad</a><a href="/eliminar-cuenta/">Eliminar mi cuenta</a></span>
+</div>
+</div>
+</footer>
 
-      document.getElementById('reintentar').addEventListener('click', load);
-      load();
-    })();
-  </script>
+</div>
+<script>
+(function () {
+var API = 'https://api.sumamovil.site/api/ms/driversapp-service/app/config';
+var root = document.documentElement;
+var support = '';
+
+function show(state) { root.dataset.download = state; }
+
+function apply(config) {
+var digits = (config.support_whatsapp || '').replace(/\D/g, '');
+if (digits) {
+document.getElementById('soporte').href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hola, necesito ayuda para empezar con SUMA Conductor.');
+document.getElementById('ayuda').hidden = false;
+}
+var url = config.apk_url || '';
+if (url.indexOf('https://') !== 0) return show('missing');
+var version = /-(\d+\.\d+\.\d+)-\d+\.apk$/.exec(url);
+var meta = (version ? 'Versión ' + version[1] + ' · ' : '') + 'Unos 141 MB';
+document.querySelectorAll('[data-apk]').forEach(function (link) { link.href = url; });
+document.querySelectorAll('[data-meta]').forEach(function (line) { line.textContent = meta; });
+show('ready');
+}
+
+function load() {
+show('loading');
+var controller = new AbortController();
+var timer = setTimeout(function () { controller.abort(); }, 10000);
+fetch(API, { signal: controller.signal })
+.then(function (response) {
+if (!response.ok) throw new Error('config ' + response.status);
+return response.json();
+})
+.then(apply)
+.catch(function () { show('failed'); })
+.finally(function () { clearTimeout(timer); });
+}
+
+document.getElementById('reintentar').addEventListener('click', load);
+load();
+})();
+</script>
 </body>
 </html>
