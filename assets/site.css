@@ -113,3 +113,27 @@ input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,b
 @keyframes s-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.sc.on,.sc.off,.sc.on .st,.sc.on .a-phone,.sc.on .a-card,.orb.on,.orb.off,.s-spin,.s-spin-b,.tx.ask,.tx.ans,.dot.on::after,.sc.on .a-ping{animation:none}.sc.on,.sc.on .st{opacity:1}}
 @media (max-width:560px){.s-chip{right:-6px !important}.a-card{max-width:100%}}
+.s-float{animation:s-float 7s ease-in-out infinite}
+.s-float-b{animation:s-float 8s ease-in-out -3s infinite}
+@keyframes s-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.s-fl{animation:s-fl 7s ease-in-out infinite}
+.s-fl-b{animation:s-fl 8s ease-in-out -3s infinite}
+@keyframes s-fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.s-xr{stroke-dasharray:1;animation:s-xr 6s cubic-bezier(.45,0,.2,1) infinite}
+.s-van{offset-path:path('M16 54 C 110 54, 130 14, 200 14 S 300 40, 384 20');offset-rotate:0deg;animation:s-van 6s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes s-xr{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+@keyframes s-van{0%{offset-distance:0%}70%,100%{offset-distance:100%}}
+.s-ring{stroke-dasharray:1;animation:s-ring 8s linear infinite}
+@keyframes s-ring{from{stroke-dashoffset:0}to{stroke-dashoffset:1}}
+.s-bub{animation:s-bub 6s ease-in-out infinite}
+.s-bub-b{animation:s-bub 6s ease-in-out 1s infinite}
+@keyframes s-bub{0%,8%{opacity:0;transform:translateY(12px)}16%,88%{opacity:1;transform:none}96%,100%{opacity:0;transform:translateY(-6px)}}
+@media (max-width:900px){.s-hide-m{display:none !important}}
+@media (prefers-reduced-motion:reduce){.s-fl,.s-fl-b,.s-xr,.s-van,.s-ring,.s-bub,.s-bub-b{animation:none}}
+@media (prefers-reduced-motion:reduce){.s-float,.s-float-b,.s-pulse{animation:none}.s-card,.s-btn{transition:none}}
+.s-field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.s-input{min-height:52px;padding:0 16px;box-sizing:border-box;width:100%;border-radius:16px;border:1px solid rgba(7,31,46,.16);background:#ffffff;color:#071F2E;font-size:16px}
+.s-input[aria-invalid="true"]{border-color:#B42318}
+.s-err{margin:0;font-size:14px;font-weight:600;color:#B42318}
+.s-err:not(:empty){margin-top:8px}
+button.s-btn{border:0;cursor:pointer}
