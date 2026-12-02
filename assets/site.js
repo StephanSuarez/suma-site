@@ -82,7 +82,48 @@
     run();
   }
 
+  function expresoText(d) {
+    var date = d.fecha.split('-');
+    var lines = [
+      'Hola, quiero cotizar un expreso.',
+      'Origen: ' + d.origen,
+      'Destino: ' + d.destino,
+      'Fecha: ' + (date.length === 3 ? date[2] + '/' + date[1] + '/' + date[0] : d.fecha)
+    ];
+    if (d.hora) lines.push('Hora: ' + d.hora);
+    lines.push('Pasajeros: ' + d.pasajeros);
+    return lines.join('\n');
+  }
+
+  function fail(field, message) {
+    var error = document.getElementById(field.getAttribute('aria-describedby'));
+    error.textContent = message;
+    field.setAttribute('aria-invalid', message ? 'true' : 'false');
+    return !message;
+  }
+
+  function expreso() {
+    var form = document.getElementById('expreso');
+    if (!form) return;
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var f = form.elements;
+      var okFecha = fail(f.fecha, f.fecha.value ? '' : 'Elige la fecha del viaje.');
+      var okDestino = fail(f.destino, f.destino.value.trim() ? '' : 'Escribe a dónde vas.');
+      if (!okDestino) return f.destino.focus();
+      if (!okFecha) return f.fecha.focus();
+      window.suma.open(waUrl(bot, expresoText({
+        origen: f.origen.value.trim(),
+        destino: f.destino.value.trim(),
+        fecha: f.fecha.value,
+        hora: f.hora.value,
+        pasajeros: f.pasajeros.value
+      })));
+    });
+  }
+
   paintWa();
   loadBot();
   hero();
+  expreso();
 })();
