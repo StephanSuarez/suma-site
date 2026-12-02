@@ -1,83 +1,81 @@
 <!doctype html>
-<html lang="es-CO">
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Eliminar tu cuenta · SUMA</title>
-  <meta name="description" content="Cómo eliminar tu cuenta de conductor de SUMA Conductor y qué pasa con tus datos.">
-  <link rel="icon" href="/media/suma-isotipo.png">
-  <style>
-    :root {
-      --bg: #f5f7fa;
-      --surface: #ffffff;
-      --text: #000d1c;
-      --muted: #4a5568;
-      --line: #e8ecf2;
-      --accent: #2cc6a4;
-      --focus: #038de2;
-      --radius: 16px;
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #000d1c;
-        --surface: #0d192d;
-        --text: #ffffff;
-        --muted: #b2b7c0;
-        --line: #1b2a42;
-        --accent: #09eab3;
-        --focus: #00bbf4;
-        color-scheme: dark;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
-    .brand { font-weight: 800; font-size: 24px; letter-spacing: 0.04em; text-decoration: none; }
-    h1, h2, h3 { margin: 0; letter-spacing: -0.02em; line-height: 1.2; }
-    h1 { font-size: clamp(34px, 6vw, 48px); margin-top: 32px; }
-    h2 { font-size: clamp(22px, 3.2vw, 26px); }
-    h3 { font-size: 18px; margin-top: 24px; }
-    .version { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; }
-    .lead { color: var(--muted); margin: 16px 0 0; }
-    nav { margin-top: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
-    nav ol { margin: 8px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; font-size: 15px; }
-    nav li { break-inside: avoid; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    section { padding-top: 48px; scroll-margin-top: 16px; }
-    p { margin: 12px 0 0; }
-    ul, ol { margin: 12px 0 0; padding-left: 22px; }
-    li { margin-top: 6px; }
-    li::marker { color: var(--accent); }
-    .muted { color: var(--muted); font-size: 15px; }
-    .card { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
-    .card p:first-child { margin-top: 0; }
-    b { font-weight: 600; }
-    footer { margin: 72px 0 40px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    @media (max-width: 520px) {
-      .wrap { padding: 0 16px; }
-      nav { padding: 16px; }
-      nav ol { columns: 1; }
-      .card { padding: 16px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar tu cuenta · SUMA</title>
+<meta name="description" content="Cómo eliminar tu cuenta de conductor de SUMA Conductor y qué pasa con tus datos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eliminar tu cuenta · SUMA">
+<meta property="og:description" content="Cómo eliminar tu cuenta de conductor de SUMA Conductor y qué pasa con tus datos.">
+<meta name="theme-color" content="#071F2E">
+<link rel="icon" href="/media/suma-isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+.doc-top{background:linear-gradient(180deg,#EAF8F6 0%,#ffffff 100%)}
+.doc{max-width:760px;margin:0 auto;padding:0 24px 72px;font-size:17px;line-height:1.6;color:#071F2E}
+.doc a{color:#007A5C}
+.doc h1,.doc h2,.doc h3{margin:0;letter-spacing:-0.03em;line-height:1.2;font-weight:800}
+.doc h1{font-size:clamp(34px,6vw,52px);margin-top:48px}
+.doc h2{font-size:clamp(22px,3.2vw,28px)}
+.doc h3{font-size:18px;margin-top:24px}
+.doc .version{display:inline-block;margin:16px 0 0;padding:6px 14px;border:1px solid rgba(7,31,46,.1);border-radius:999px;background:#ffffff;font-size:14px;font-weight:600}
+.doc .lead{color:#46586A;margin:16px 0 0}
+.doc nav{margin-top:32px;background:#F1F8F6;border:1px solid rgba(7,31,46,.08);border-radius:20px;padding:20px 24px}
+.doc nav ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:32px;font-size:15px}
+.doc nav li{break-inside:avoid}
+.doc nav a{text-decoration:none}
+.doc nav a:hover{text-decoration:underline}
+.doc section{padding-top:48px;scroll-margin-top:16px}
+.doc p{margin:12px 0 0}
+.doc ul,.doc ol{margin:12px 0 0;padding-left:22px}
+.doc li{margin-top:6px}
+.doc li::marker{color:#00C794}
+.doc .muted{color:#46586A;font-size:15px}
+.doc .card{margin-top:16px;background:#ffffff;border:1px solid rgba(7,31,46,.08);border-radius:20px;padding:20px 24px;box-shadow:0 18px 36px -30px rgba(7,31,46,.35)}
+.doc .card p:first-child{margin-top:0}
+.doc b{font-weight:700}
+.doc-foot{margin:72px 0 0;padding-top:24px;border-top:1px solid rgba(7,31,46,.1);color:#46586A;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:520px){.doc{padding:0 16px 56px}.doc nav{padding:16px}.doc nav ol{columns:1}.doc .card{padding:16px}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/">SUMA</a>
-    </header>
-
+<div class="s-root">
+<div class="doc-top">
+<header class="s-head">
+<div class="s-head-in">
+<a class="s-logo" href="/" aria-label="SUMA, inicio"><img src="/media/suma-logo-noche.png" alt="SUMA, movilidad de confianza" width="157" height="34"></a>
+<nav class="s-nav" aria-label="Principal">
+<a href="/">Inicio</a>
+<a href="/expresos/">Expresos</a>
+<a href="/conductores/">Conductores</a>
+<a href="/nosotros/">Nosotros</a>
+<a href="/contacto/">Contáctanos</a>
+</nav>
+<div class="s-head-act">
+<a class="s-btn s-chat" href="https://wa.me/573150642727?text=Hola%2C%20quiero%20solicitar%20un%20viaje" data-wa target="_blank" rel="noopener">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#00E5A8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+<span class="s-chat-l">Chatea con SUMA</span>
+</a>
+<details class="s-menu">
+<summary aria-label="Menú"><svg class="s-menu-o" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="s-menu-x" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></summary>
+<nav aria-label="Menú">
+<a href="/">Inicio</a>
+<a href="/expresos/">Expresos</a>
+<a href="/conductores/">Conductores</a>
+<a href="/nosotros/">Nosotros</a>
+<a href="/contacto/">Contáctanos</a>
+</nav>
+</details>
+</div>
+</div>
+</header>
+</div>
+<div class="doc">
     <main>
       <h1>Eliminar tu cuenta</h1>
       <p class="lead">Cómo eliminar tu cuenta de conductor en la app <b>SUMA Conductor</b>, de SUMA, y qué pasa con tus datos.</p>
@@ -112,11 +110,26 @@
         <p class="muted">La ubicación no se guarda como historial: solo la última posición, que vence a los 90 segundos. La copia del chat del viaje en la app se borra a las 24 horas, las copias de seguridad de la base de datos a los 7 días y los registros del servidor a los 30 días. Para los comentarios en Comunidad, las conversaciones por WhatsApp y el resto de detalles, consulta la <a href="/privacidad/#conservacion">política de privacidad</a>.</p>
       </section>
     </main>
-
-    <footer>
-      <span>SUMA · Servicio en Fusagasugá · Responsable con domicilio en Bogotá</span>
-      <span><a href="/">Inicio</a> · <a href="mailto:stph4211@gmail.com">stph4211@gmail.com</a></span>
-    </footer>
-  </div>
+    <p class="doc-foot"><span>SUMA · Servicio en Fusagasugá · Responsable con domicilio en Bogotá</span><span><a href="mailto:stph4211@gmail.com">stph4211@gmail.com</a></span></p>
+</div>
+<footer class="s-foot">
+<div class="s-foot-in">
+<div class="s-foot-top">
+<img src="/media/suma-logo-white.png" alt="SUMA, movilidad de confianza" width="166" height="36" loading="lazy">
+<nav class="s-foot-nav" aria-label="Pie de página">
+<a href="/">Inicio</a>
+<a href="/expresos/">Expresos</a>
+<a href="/conductores/">Conductores</a>
+<a href="/nosotros/">Nosotros</a>
+<a href="/contacto/">Contáctanos</a>
+</nav>
+</div>
+<div class="s-foot-bot">
+<span>© 2026 SUMA. Movilidad de confianza en Fusagasugá.</span>
+<span><a href="/privacidad/">Política de privacidad</a><a href="/eliminar-cuenta/">Eliminar mi cuenta</a></span>
+</div>
+</div>
+</footer>
+</div>
 </body>
 </html>
