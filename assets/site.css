@@ -36,3 +36,13 @@ input,select,button{font:inherit}
 input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #007BFF;outline-offset:3px}
 @media (max-width:900px){.s-nav{display:none !important}.s-menu{display:block}}
 @media (max-width:520px){.s-head{padding:16px 16px 0}.s-head-in{gap:8px;padding-left:16px}.s-logo img{height:28px}.s-head-act{gap:8px}.s-chat{padding:0 14px}.s-chat-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.s-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1)}
+.s-card:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(7,31,46,.05),0 40px 70px -34px rgba(7,31,46,.4)}
+.s-btn{transition:transform .2s ease,box-shadow .2s ease}
+.s-btn:hover{transform:translateY(-1px)}
+.s-float{animation:s-float 7s ease-in-out infinite}
+.s-float-b{animation:s-float 8s ease-in-out -3s infinite}
+.s-pulse{animation:s-pulse 2.4s ease-out infinite}
+@keyframes s-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes s-pulse{0%{box-shadow:0 0 0 0 rgba(0,229,168,.55)}100%{box-shadow:0 0 0 12px rgba(0,229,168,0)}}
+@media (prefers-reduced-motion:reduce){.s-float,.s-float-b,.s-pulse{animation:none}.s-card,.s-btn,.s-chev{transition:none}}
