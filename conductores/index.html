@@ -183,12 +183,45 @@ var support = '';
 
 function show(state) { root.dataset.download = state; }
 
+function toggleForm() {
+document.querySelectorAll('[data-support]').forEach(function (el) { el.hidden = !support; });
+document.querySelectorAll('[data-nosupport]').forEach(function (el) { el.hidden = !!support; });
+}
+
+function driverText(d) {
+return ['Hola, quiero conducir con SUMA.', 'Nombre: ' + d.nombre, 'Celular: ' + d.celular, 'Vehículo: ' + d.vehiculo].join('\n');
+}
+
+function fail(field, message) {
+document.getElementById(field.getAttribute('aria-describedby')).textContent = message;
+field.setAttribute('aria-invalid', message ? 'true' : 'false');
+return !message;
+}
+
+var form = document.getElementById('registro');
+form.addEventListener('submit', function (event) {
+event.preventDefault();
+if (!support) return;
+var f = form.elements;
+var okNombre = fail(f.nombre, f.nombre.value.trim() ? '' : 'Escribe tu nombre.');
+var okCelular = fail(f.celular, f.celular.value.replace(/\D/g, '').length >= 10 ? '' : 'Escribe un celular de al menos 10 dígitos.');
+if (!okNombre) return f.nombre.focus();
+if (!okCelular) return f.celular.focus();
+window.open('https://wa.me/' + support + '?text=' + encodeURIComponent(driverText({
+nombre: f.nombre.value.trim(),
+celular: f.celular.value.trim(),
+vehiculo: f.vehiculo.value
+})), '_blank', 'noopener');
+});
+
 function apply(config) {
 var digits = (config.support_whatsapp || '').replace(/\D/g, '');
 if (digits) {
 document.getElementById('soporte').href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent('Hola, necesito ayuda para empezar con SUMA Conductor.');
 document.getElementById('ayuda').hidden = false;
 }
+support = digits;
+toggleForm();
 var url = config.apk_url || '';
 if (url.indexOf('https://') !== 0) return show('missing');
 var version = /-(\d+\.\d+\.\d+)-\d+\.apk$/.exec(url);
