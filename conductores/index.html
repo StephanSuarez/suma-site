@@ -239,7 +239,7 @@ toggleForm();
 var url = config.apk_url || '';
 if (url.indexOf('https://') !== 0) return show('missing');
 var version = /-(\d+\.\d+\.\d+)-\d+\.apk$/.exec(url);
-var meta = (version ? 'Versión ' + version[1] + ' · ' : '') + 'Unos 195 MB';
+var meta = (version ? 'Versión ' + version[1] + ' · ' : '') + 'Unos 103 MB';
 document.querySelectorAll('[data-apk]').forEach(function (link) { link.href = url; });
 document.querySelectorAll('[data-meta]').forEach(function (line) { line.textContent = meta; });
 show('ready');
